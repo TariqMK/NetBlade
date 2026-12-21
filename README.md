@@ -108,7 +108,7 @@ NetBlade checks for updates only when you ask. It never downloads or installs an
 3. Read the result:
    - **NetBlade is up to date.** You have the latest release.
    - **NetBlade vX.Y.Z is available.** Select **Show Details…** to read what changed. Select **Open release page** to download the new version from GitHub.
-   - If the check fails, a message tells you why, for example no internet connection.
+   - If the check fails, a message tells you why, for example no internet connection or a failed certificate check. For a certificate failure, check the date and time of the computer, and any antivirus or VPN that inspects web traffic.
 
 When a newer release is found, the version stays in the accent colour until you restart NetBlade.
 

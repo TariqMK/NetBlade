@@ -122,7 +122,8 @@ def _get_json(url: str) -> dict:
         ) from error
     except urllib.error.URLError as error:
         raise RdapError(
-            f"Can't reach {urlsplit(url).hostname}: {error.reason}. Check the internet connection."
+            web.certificate_message(error, url)
+            or f"Can't reach {urlsplit(url).hostname}: {error.reason}. Check the internet connection."
         ) from error
     except TimeoutError as error:
         raise RdapError(
@@ -224,6 +225,7 @@ def lookup(query: Query) -> RdapResult:
 
 def public_ip() -> str:
     """This network's public IP address, from ipify. Tries IPv4 first, then IPv6."""
+    certificate_problem = None
     for url in PUBLIC_IP_URLS:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
@@ -231,9 +233,14 @@ def public_ip() -> str:
                 text = response.read().decode().strip()
                 ipaddress.ip_address(text)
                 return text
-        except (OSError, ValueError):
-            continue
-    raise RdapError("Can't find the public IP address. Check the internet connection.")
+        except (OSError, ValueError) as error:
+            certificate_problem = certificate_problem or web.certificate_message(
+                error, url
+            )
+    raise RdapError(
+        certificate_problem
+        or "Can't find the public IP address. Check the internet connection."
+    )
 
 
 # Parsing

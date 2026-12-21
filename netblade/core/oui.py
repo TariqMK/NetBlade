@@ -124,7 +124,8 @@ def download(
                 data = response.read()
         except (urllib.error.URLError, TimeoutError) as error:
             raise OuiError(
-                f"Can't download the IEEE list {name}: {error}. Check the internet connection."
+                web.certificate_message(error, url)
+                or f"Can't download the IEEE list {name}: {error}. Check the internet connection."
             ) from error
         if not data.startswith(b"Registry,"):
             raise OuiError(

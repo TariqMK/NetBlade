@@ -98,7 +98,8 @@ def check(current: str = __version__) -> UpdateInfo:
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         reason = getattr(error, "reason", error)
         raise UpdateError(
-            f"Can't reach GitHub: {reason}. Check the internet connection."
+            web.certificate_message(error, LATEST_URL)
+            or f"Can't reach GitHub: {reason}. Check the internet connection."
         ) from error
     try:
         data = json.loads(raw)
